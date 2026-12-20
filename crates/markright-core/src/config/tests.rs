@@ -192,7 +192,7 @@ fn errors_name_the_line() {
         (
             "version: \"1\"\nlinters:\n  settings:\n    line-length:\n      width: 80\n",
             5,
-            "unknown field `width`, expected one of max",
+            "unknown field `width`, expected `max`",
         ),
         (
             "version: \"1\"\nlinters:\n  settings:\n    line-length:\n      max: many\n",
@@ -202,7 +202,7 @@ fn errors_name_the_line() {
         (
             "version: \"1\"\nlinters:\n  defaultx: all\n",
             3,
-            "unknown field `defaultx`, expected one of default, enable, disable, settings, exclusions",
+            "unknown field `defaultx`, expected one of `default`, `enable`, `disable`, `settings`, `exclusions`",
         ),
         (
             "version: \"1\"\nlinters:\n  exclusions:\n    paths: ['(']\n",

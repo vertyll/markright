@@ -7,7 +7,7 @@ use std::fmt::Write;
 use std::io;
 
 use markright_core::markdown::Document;
-use merman::{OperationControl, RenderOutput, RenderRequest, Renderer, SvgRequest};
+use merman::{LayoutBackend, OperationControl, RenderOutput, RenderRequest, Renderer, SvgRequest};
 
 /// The Mermaid themes each diagram is drawn in, by the class the stylesheet shows it by.
 const THEMES: [(&str, &str); 2] = [("diagram-light", "neutral"), ("diagram-dark", "dark")];
@@ -15,7 +15,11 @@ const THEMES: [(&str, &str); 2] = [("diagram-light", "neutral"), ("diagram-dark"
 /// Replaces every `mermaid` code block of `document`, whose lines are `lines`, with its pictures. `page` names the page,
 /// so each picture's ids, which its styles refer to, are its own on the site.
 pub(super) fn draw(document: &Document, lines: &mut [String], page: &str) -> io::Result<()> {
-    let renderer = Renderer::new();
+    // Dagre, the layered layout of Mermaid before version 12: the ELK layout merman now defaults to is not on crates.io.
+    let renderer = Renderer::builder()
+        .with_default_layout(LayoutBackend::Dagre)
+        .build()
+        .map_err(io::Error::other)?;
     let blocks = document.fences.iter().filter(|fence| fence.info == "mermaid");
     for (number, fence) in blocks.enumerate() {
         // The block runs from its opening fence through the code lines after it, its closing fence the last of them.

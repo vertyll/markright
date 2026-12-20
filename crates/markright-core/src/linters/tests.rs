@@ -144,6 +144,19 @@ fn alerts() {
 }
 
 #[test]
+fn alerts_nested() {
+    let f = files(&[(
+        "a.md",
+        "- a point\n\n  > [!NOTE]\n  >\n  > nested in the item\n\n> a quote\n>\n> > [!TIP]\n> >\n> > nested in the quote\n\n  > [!NOTE]\n  >\n  > indented, still at the top level\n\n```\n- x\n  > [!NOTE]\n```\n",
+    )]);
+    let nested = "alert nested in a list or blockquote renders as a plain quote; move it to the top level";
+    assert_eq!(
+        found(Linter::document(&alerts::Alerts), &repo(&f), "a.md"),
+        [format!("a.md:3: {nested}"), format!("a.md:9: {nested}")]
+    );
+}
+
+#[test]
 fn blockquotes() {
     let f = files(&[("a.md", "> one\n> two\n\n> three\nlazy\n")]);
     let found = found(Linter::document(&blockquotes::Blockquotes), &repo(&f), "a.md");

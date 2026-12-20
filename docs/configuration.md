@@ -46,7 +46,7 @@ without running anything; an unknown key, name or regular expression, a name bot
 incomplete exclusion rule stops any command with exit code `2`, and the message names the line of the file:
 
 ```text
-markright: .markright.yaml: line 5: unknown field `width`, expected one of max
+markright: .markright.yaml: line 5: unknown field `width`, expected `max`
 ```
 
 Every key:

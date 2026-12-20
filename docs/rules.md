@@ -122,7 +122,7 @@ written as two spaces.
 | `reversed-links`           | a link is written `[text](target)`, not with its brackets swapped                                                             |
 | `link-destination`         | a link's destination has no space, which leaves `[text](my file.md)` as text: write it `%20`, or wrap the destination in `<>` |
 | `link-text`                | a link's text says where it leads, not one of the phrases its settings list, such as `here`                                   |
-| `alerts`                   | an alert tag is one of the allowed types and is followed by an empty `>` line                                                 |
+| `alerts`                   | an alert tag is one of the allowed types, is followed by an empty `>` line, and is not nested in a list or blockquote         |
 | `blockquotes`              | a line that continues a blockquote's paragraph starts with `>`                                                                |
 | `blank-line-in-blockquote` | a blank line does not split a blockquote in two; a `>` alone keeps its paragraphs together                                    |
 | `fences`                   | every code block is closed                                                                                                    |
@@ -162,7 +162,10 @@ Linters see a document as it is after the formatters, and skip [code blocks](mec
 - A reference definition is what CommonMark takes for one: it starts a block, so a line that looks like a definition
   inside a paragraph is text, and when a label is defined twice the first definition wins and the second is ignored,
   as a renderer ignores it.
-- `alerts` expects the form below; anything else in the tag, or text right after it, is an issue.
+- `alerts` expects the form below; anything else in the tag, or text right after it, is an issue. An alert also
+  stands at the top level: GitHub does not render one nested in a list item or another blockquote, which shows as a
+  plain quote with its tag as text, so such an alert is an issue, while one indented by up to three spaces at the top
+  level is not.
 
   ```markdown
   > [!WARNING]

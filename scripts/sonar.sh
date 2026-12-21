@@ -11,4 +11,4 @@ cd "$(dirname "$0")/.."
 
 bash scripts/check.sh
 cargo llvm-cov --workspace --locked --lcov --output-path lcov.info
-npx --yes @sonar/scan@5.0.1
+npx --yes @sonar/scan@5.1.0

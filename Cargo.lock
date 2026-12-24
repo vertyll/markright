@@ -858,7 +858,7 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "markright"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "clap",
  "ctrlc",
@@ -869,7 +869,7 @@ dependencies = [
 
 [[package]]
 name = "markright-core"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "cap-std",
  "percent-encoding",
@@ -890,7 +890,7 @@ dependencies = [
 
 [[package]]
 name = "markright-wasm"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "markright-core",
  "serde",
@@ -2201,7 +2201,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "markright-core",
  "merman",

@@ -9,7 +9,7 @@ use super::{
     code_block_style, duplicate_definitions, duplicate_headings, emphasis_as_heading, emphasis_spacing, fence_language,
     fences, first_heading, footnotes, heading_increment, heading_punctuation, heading_without_space, image_alt, index,
     line_length, link_destination, link_text, links, list_indent, readme_links, reversed_links, single_title,
-    table_columns, unused_definitions,
+    table_columns, table_delimiter, unused_definitions,
 };
 use crate::fs::{Files, is_markdown};
 use crate::markdown::Document;
@@ -371,6 +371,40 @@ fn table_columns() {
     assert_eq!(
         found,
         ["a.md:4: row has 3 cells, the header 2; the extra cells are not shown"]
+    );
+}
+
+#[test]
+fn table_delimiter() {
+    let linter = Linter::document(&table_delimiter::TableDelimiter);
+    check_lines(
+        linter,
+        &[
+            ("| a | b |\n| 1 | 2 |\n| 3 | 4 |\n", &[1]),
+            ("Text.\n\n  | a |\n  | 1 |\n", &[3]),
+            ("Text\n| a | b |\n| 1 | 2 |\n", &[2]),
+            ("- item\n\n  | a | b |\n  | 1 | 2 |\n", &[3]),
+            // The rows after a blank line are no longer of the table above it.
+            ("| a |\n|---|\n| 1 |\n\n| 2 |\n| 3 |\n", &[5]),
+            ("| a | b |\n|---|\n| 1 | 2 |\n", &[1]),
+            ("| a | b |\n|:--|--:|\n| 1 | 2 |\n", &[]),
+            ("a | b\n--|--\n1 | 2\n", &[]),
+            // One row alone, or lines with a `|` at one end, are text.
+            ("|x| is |-x|\n", &[]),
+            ("| a line\n| of verse\n", &[]),
+            ("| a \\|\n| b \\|\n", &[]),
+            ("```text\n| a | b |\n| 1 | 2 |\n```\n", &[]),
+            ("    | a | b |\n    | 1 | 2 |\n", &[]),
+            ("<div>\n| a | b |\n| 1 | 2 |\n</div>\n", &[]),
+        ],
+    );
+    let f = files(&[("a.md", "| a | b |\n| 1 | 2 |\n\n| a | b |\n|---|\n")]);
+    assert_eq!(
+        found(linter, &repo(&f), "a.md"),
+        [
+            "a.md:1: table without a delimiter row under its header, so it renders as text",
+            "a.md:4: the delimiter row and the header differ in cells, 1 and 2, so the table renders as text"
+        ]
     );
 }
 

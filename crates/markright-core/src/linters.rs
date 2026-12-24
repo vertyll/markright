@@ -34,6 +34,7 @@ mod readme_links;
 mod reversed_links;
 mod single_title;
 mod table_columns;
+mod table_delimiter;
 mod unused_definitions;
 
 pub(crate) use repo::{Context, Repo};
@@ -75,6 +76,7 @@ pub static ALL: &[Linter] = &[
     Linter::document(&emphasis_spacing::EmphasisSpacing),
     Linter::document(&list_indent::ListIndent),
     Linter::document(&image_alt::ImageAlt),
+    Linter::document(&table_delimiter::TableDelimiter),
     Linter::document(&table_columns::TableColumns),
     Linter::document(&line_length::LineLength),
     Linter::repository(&index::Index),

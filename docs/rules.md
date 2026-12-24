@@ -138,6 +138,7 @@ written as two spaces.
 | `emphasis-spacing`         | emphasis has no space just inside its delimiters, which would render `** text **` as written                                  |
 | `list-indent`              | the items of one list are indented alike                                                                                      |
 | `image-alt`                | an image has alternative text                                                                                                 |
+| `table-delimiter`          | a table has a delimiter row under its header, with as many cells; without it, it is text                                      |
 | `table-columns`            | a table row has no more cells than the header                                                                                 |
 | `line-length`              | a line is at most the configured number of characters                                                                         |
 | `index`                    | the index document links every Markdown document of the repository                                                            |
@@ -180,6 +181,10 @@ Linters see a document as it is after the formatters, and skip [code blocks](mec
 - `heading-increment` lets a heading go back up any number of levels, but down only one, so `##` after `####` is
   fine and `####` after `##` is not.
 - `image-alt` reports an image whose alternative text is empty, also inside a link, as in a badge.
+- `table-delimiter` reports two or more rows, one under another with a `|` at both ends, that make no table: the row of
+  dashes under the header is missing, or has more or fewer cells than the header, and all of them render as text.
+  Rows cut off from their table by a blank line are reported too. One such line alone is taken for text, and a table
+  in a blockquote is not checked.
 - `table-columns` reports a row with more cells than the header: the extra cells are not rendered. A row with fewer
   cells renders with empty ones, and `tables` pads it.
 - `unused-definitions` reports a definition, `[label]: target`, that no reference link uses: `[text][label]`,

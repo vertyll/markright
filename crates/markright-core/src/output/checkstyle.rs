@@ -9,7 +9,7 @@ use crate::issue::Issue;
 
 /// Writes a Checkstyle report: one `file` element per document, in the order of the issues, each holding its errors.
 pub(super) fn write(w: &mut dyn Write, issues: &[Issue]) -> io::Result<()> {
-    let mut xml = Writer::new_with_indent(w, b' ', 2);
+    let mut xml = Writer::new_with_indent(w, ' ', 2);
     xml.write_event(Event::Decl(BytesDecl::new("1.0", Some("UTF-8"), None)))?;
     xml.write_event(Event::Start(
         BytesStart::new("checkstyle").with_attributes([("version", "5.0")]),
